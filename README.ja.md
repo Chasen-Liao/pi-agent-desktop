@@ -107,7 +107,7 @@
 | --- | --- |
 | 🪟 Windows | `Pi-Agent-Desktop-Setup-x.x.x.exe` |
 | 🍎 macOS（Universal、Intel + Apple Silicon） | `Pi-Agent-Desktop-x.x.x-mac-universal.dmg`（自動更新用 ZIP あり） |
-| 🐧 Linux x64 | `Pi-Agent-Desktop-x.x.x-linux-amd64.deb` |
+| 🐧 Linux x64 | `Pi-Agent-Desktop-x.x.x-linux-amd64.deb` または AppImage |
 
 ## 開発
 
@@ -139,7 +139,7 @@ npm run test:windows
 # macOS CI サブセット（パス / Electron / パッケージ設定）
 npm run test:macos
 
-# 現在のシステム用インストーラーをビルド（Windows NSIS / Linux DEB。macOS は次の行を使用）
+# 現在のシステム用インストーラーをビルド（Windows NSIS / Linux DEB + AppImage。macOS は次の行を使用）
 npm run dist
 
 # Intel + Apple Silicon Universal macOS インストーラーをビルド
@@ -206,7 +206,7 @@ scripts/
 [![Electron](https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-パッケージング：electron-builder（Windows NSIS · macOS Universal DMG + ZIP · Linux DEB）· リアルタイム通信：SSE ストリーミング
+パッケージング：electron-builder（Windows NSIS · macOS Universal DMG + ZIP · Linux DEB + AppImage）· リアルタイム通信：SSE ストリーミング
 
 ## 謝辞
 

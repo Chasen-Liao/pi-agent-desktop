@@ -107,7 +107,7 @@ Grab the latest installer from the [Releases](https://github.com/Chasen-Liao/pi-
 | --- | --- |
 | 🪟 Windows | `Pi-Agent-Desktop-Setup-x.x.x.exe` |
 | 🍎 macOS (Universal, Intel + Apple Silicon) | `Pi-Agent-Desktop-x.x.x-mac-universal.dmg` (ZIP for auto-update) |
-| 🐧 Linux x64 | `Pi-Agent-Desktop-x.x.x-linux-amd64.deb` |
+| 🐧 Linux x64 | `Pi-Agent-Desktop-x.x.x-linux-amd64.deb` or AppImage |
 
 ## Development
 
@@ -139,7 +139,7 @@ npm run test:windows
 # macOS CI subset (paths / Electron / packaging config)
 npm run test:macos
 
-# Build the installer for the current system (Windows NSIS / Linux DEB; for macOS use the next line)
+# Build the installer for the current system (Windows NSIS / Linux DEB + AppImage; for macOS use the next line)
 npm run dist
 
 # Build Intel + Apple Silicon Universal macOS installer
@@ -206,7 +206,7 @@ scripts/
 [![Electron](https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-Packaging: electron-builder (Windows NSIS · macOS Universal DMG + ZIP · Linux DEB) · Realtime: SSE streaming
+Packaging: electron-builder (Windows NSIS · macOS Universal DMG + ZIP · Linux DEB + AppImage） · Realtime: SSE streaming
 
 ## Credits
 
