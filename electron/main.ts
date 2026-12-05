@@ -8,6 +8,7 @@ import { waitForNextServerReady } from "./server-wait";
 import { killProcessDescendants, killProcessTree } from "./process-tree";
 import { pickApiKeys } from "./env-filter";
 import { choosePort } from "./port-selection";
+import { prepareWritableStandalone } from "./standalone-runtime";
 import { getNextRestartState, type ServerState } from "./restart-policy";
 import { getNextCrashReloadState } from "./crash-recovery";
 import { loadPageWithRetry } from "./navigation";
@@ -429,7 +430,10 @@ function startNextServer(port: number): ServerProcess {
   // Production: macOS uses a background Electron utility process so the
   // server does not appear as a second bouncing app in the Dock. Other
   // platforms retain the ELECTRON_RUN_AS_NODE standalone path.
-  const standaloneDir = path.join(process.resourcesPath, "standalone");
+  const packagedDir = path.join(process.resourcesPath, "standalone");
+  const standaloneDir = process.platform === "linux" && process.env.APPIMAGE
+    ? prepareWritableStandalone(packagedDir, path.join(app.getPath("userData"), "standalone-cache", app.getVersion()))
+    : packagedDir;
   const serverScript = path.join(standaloneDir, "server.js");
   const serverEnv = {
     ...pickApiKeys(process.env),
