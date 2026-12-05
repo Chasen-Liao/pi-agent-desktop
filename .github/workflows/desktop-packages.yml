@@ -66,9 +66,12 @@ jobs:
       - name: Build installer
         run: npm run ${{ matrix.dist_script }}
 
-      - name: Verify Linux deb
+      - name: Verify Linux packages
         if: matrix.pack_id == 'linux'
-        run: dpkg-deb -I release/*.deb
+        run: |
+          dpkg-deb -I release/*.deb
+          test -x release/*.AppImage
+          release/*.AppImage --appimage-offset
 
       - name: Verify macOS universal artifacts
         if: matrix.pack_id == 'macos'
@@ -99,6 +102,7 @@ jobs:
           if-no-files-found: error
           path: |
             release/Pi-Agent-Desktop-*-linux-*.deb
+            release/Pi-Agent-Desktop-*-linux-*.AppImage
             release/latest-linux.yml
 
       - name: Upload macOS artifacts
@@ -145,6 +149,7 @@ jobs:
             dist-artifacts/Pi-Agent-Desktop-Setup-*.exe.blockmap
             dist-artifacts/latest.yml
             dist-artifacts/Pi-Agent-Desktop-*-linux-*.deb
+            dist-artifacts/Pi-Agent-Desktop-*-linux-*.AppImage
             dist-artifacts/latest-linux.yml
             dist-artifacts/Pi-Agent-Desktop-*-mac-universal.dmg
             dist-artifacts/Pi-Agent-Desktop-*-mac-universal.dmg.blockmap
@@ -152,8 +157,8 @@ jobs:
             dist-artifacts/Pi-Agent-Desktop-*-mac-universal.zip.blockmap
             dist-artifacts/latest-mac.yml
           )
-          if [ "${#assets[@]}" -ne 10 ]; then
-            echo "expected 10 release assets, found ${#assets[@]}:"
+          if [ "${#assets[@]}" -ne 11 ]; then
+            echo "expected 11 release assets, found ${#assets[@]}:"
             printf '%s\n' "${assets[@]}"
             ls -la dist-artifacts
             exit 1

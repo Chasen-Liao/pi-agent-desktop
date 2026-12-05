@@ -107,7 +107,7 @@
 | --- | --- |
 | 🪟 Windows | `Pi-Agent-Desktop-Setup-x.x.x.exe` |
 | 🍎 macOS（Universal，Intel + Apple Silicon） | `Pi-Agent-Desktop-x.x.x-mac-universal.dmg`（ZIP 供自动更新） |
-| 🐧 Linux x64 | `Pi-Agent-Desktop-x.x.x-linux-amd64.deb` |
+| 🐧 Linux x64 | `Pi-Agent-Desktop-x.x.x-linux-amd64.deb` 或 AppImage |
 
 ## 开发
 
@@ -139,7 +139,7 @@ npm run test:windows
 # macOS CI 子集（路径 / Electron / 打包配置）
 npm run test:macos
 
-# 构建当前系统安装包（Windows NSIS / Linux DEB；macOS 请用下一行）
+# 构建当前系统安装包（Windows NSIS / Linux DEB + AppImage；macOS 请用下一行）
 npm run dist
 
 # 构建 Intel + Apple Silicon Universal macOS 安装包
@@ -206,7 +206,7 @@ scripts/
 [![Electron](https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-打包：electron-builder（Windows NSIS · macOS Universal DMG + ZIP · Linux DEB）· 通信：SSE 实时流式传输
+打包：electron-builder（Windows NSIS · macOS Universal DMG + ZIP · Linux DEB + AppImage）· 通信：SSE 实时流式传输
 
 ## 致谢
 
