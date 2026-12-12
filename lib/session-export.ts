@@ -1,13 +1,12 @@
 import type {
   SessionEntry,
-  UserMessage,
-  AssistantMessage,
   ToolResultMessage,
   AssistantContentBlock,
   TextContent,
   ImageContent,
 } from "./types.ts";
 import type { ExportOptions } from "../node_modules/@earendil-works/pi-coding-agent/dist/core/export-html/index.js";
+import { normalizeToolCalls } from "./normalize.ts";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { getPackageDir, type SessionManager } from "@earendil-works/pi-coding-agent";
@@ -70,7 +69,14 @@ function formatToolResultContent(msg: ToolResultMessage): string {
     .join("\n")
     .trim();
 
-  return `### Tool Result: ${toolNameStr}${errorHeader}\n\`\`\`\n${textParts}\n\`\`\``;
+  // Keep backtick fences inside the tool output literal in exported Markdown.
+  let fenceLength = 3;
+  for (const match of textParts.matchAll(/`+/g)) {
+    fenceLength = Math.max(fenceLength, match[0].length + 1);
+  }
+  const fence = "`".repeat(fenceLength);
+
+  return `### Tool Result: ${toolNameStr}${errorHeader}\n${fence}\n${textParts}\n${fence}`;
 }
 
 export function formatEntriesToMarkdown(entries: SessionEntry[]): string {
@@ -78,7 +84,7 @@ export function formatEntriesToMarkdown(entries: SessionEntry[]): string {
 
   for (const entry of entries) {
     if (entry.type === "message") {
-      const msg = entry.message;
+      const msg = normalizeToolCalls(entry.message);
       if (msg.role === "user") {
         const userContent = formatUserContent(msg.content);
         if (userContent) {
