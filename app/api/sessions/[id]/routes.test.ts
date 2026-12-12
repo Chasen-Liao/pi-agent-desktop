@@ -580,3 +580,44 @@ test("GET /api/sessions/[id]/export exports HTML and Markdown", async () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("Markdown export preserves SDK and normalized tool call names and inputs", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "pi-export-tools-test-"));
+  try {
+    const { sm, id } = createTestSession(dir);
+    sm.appendMessage({ role: "assistant", content: [
+      { type: "toolCall", id: "sdk-read", name: "read", arguments: { path: "README.md" } },
+      { type: "toolCall", toolCallId: "normalized-search", toolName: "search", input: { query: "sample" } },
+    ] } as never);
+    const req = new Request(`http://localhost/api/sessions/${id}/export?format=markdown`);
+    const res = await exportSession(req, { params: Promise.resolve({ id }) });
+    assert.equal(res.status, 200);
+    const body = await res.text();
+    assert.ok(body.includes('### Tool Call: `read`\n```json\n{\n  "path": "README.md"\n}\n```'), body);
+    assert.ok(body.includes('### Tool Call: `search`\n```json\n{\n  "query": "sample"\n}\n```'), body);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("Markdown export keeps literal tool output and the following message separate", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "pi-export-fence-test-"));
+  try {
+    const { sm, id } = createTestSession(dir);
+    const readme = "# Example\n\n````md\n```js\nconsole.log(1);\n```\n````\n\nFile tail";
+    sm.appendMessage({ role: "toolResult", toolCallId: "read-result", toolName: "read",
+      content: [{ type: "text", text: readme }], isError: false } as never);
+    sm.appendMessage({ role: "toolResult", toolCallId: "plain-result", toolName: "read",
+      content: [{ type: "text", text: "Plain text" }], isError: false } as never);
+    sm.appendMessage({ role: "assistant", content: [{ type: "text", text: "I read the example." }] } as never);
+    const req = new Request(`http://localhost/api/sessions/${id}/export?format=markdown`);
+    const res = await exportSession(req, { params: Promise.resolve({ id }) });
+    assert.equal(res.status, 200);
+    const body = await res.text();
+    const outerFence = "`````";
+    assert.ok(body.includes(`### Tool Result: \`read\`\n${outerFence}\n${readme}\n${outerFence}\n\n`), body);
+    assert.ok(body.endsWith("### Tool Result: `read`\n```\nPlain text\n```\n\n## Assistant\n\nI read the example."), body);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
